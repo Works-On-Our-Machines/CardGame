@@ -8,7 +8,6 @@ export function renderTopBar() {
   if (!topBar) {
     topBar = document.createElement("div");
     topBar.id = "global-top-bar";
-    // All inline styles moved to CSS/topbar.css
   }
 
   updateTopBar(topBar);
@@ -24,7 +23,6 @@ export function updateTopBar(targetEl = null) {
       ? `<span class="topbar-empty-artefacts">No Artefacts</span>`
       : runState.artefacts
           .map((r) => {
-            // BUG FIX: Get the ID string, then look it up in the database
             const artefactId = typeof r === "string" ? r : r.id;
             const artefactData = artefactDatabase[artefactId];
             const artefactName = artefactData
